@@ -1,8 +1,10 @@
-# Hayka Agentic Content Platform
+# Agentic Content Platform (Hayka)
 
 Hayka helps a retail team turn catalog records into reviewed product posts and answer customer questions from its own knowledge base. An operator can draft a caption, edit a product photo, record a voice note and approve exactly what will be sent. A separate customer-support workflow retrieves business information before answering private messages.
 
 The admin interface, generation prompts and bundled sample knowledge are designed for Persian-speaking teams. This guide is in English. You can evaluate drafting and publishing locally without API keys or messaging accounts.
+
+The [reviewed test suite](https://github.com/matinkafashian/agentic-content-platform/tree/1824401/tests) contains **269 automated test functions**. This count describes the scope of the suite. Run the tests locally to check the current build.
 
 ## What to review
 
