@@ -76,3 +76,20 @@ python -m pytest -q
 Review the [support tests](tests/support/) for decision rules and provider boundaries. Live provider calls and real channel deliveries require separate integration checks with the owner's accounts.
 
 For a single-server deployment, use the [VPS guide](deploy/README.md), [security policy](SECURITY.md) and [handover checklist](docs/security-finalization-checklist.md). Back up SQLite and the complete upload tree at a consistent point in time. Keep real environment files, customer data, private media, bridge tokens and linked-device sessions outside Git.
+
+
+## Two paths through Hayka
+
+```mermaid
+flowchart LR
+A[Catalog record] --> B[Draft post] --> C[Operator approval] --> D[Publish approved content]
+E[Customer question] --> F[Retrieve passages] --> G{Sources present and confidence at least 0.90?}
+G -->|No| H[Human support]
+G -->|Yes| I[Eligible for automated reply]
+```
+
+**Review case:** A reply with a reported confidence of 0.97 but no source references still needs human review. Follow the [retrieval code](app/support/openai_provider.py) and the [routing decision](app/support/engine.py) separately. The confidence value is a routing signal, not a measured probability of correctness.
+
+**Local verification:** 283 tests passed with one warning. This run did not establish delivery to live messaging accounts.
+
+[Reviewed source revision 49ffb51](https://github.com/matinkafashian/agentic-content-platform/tree/49ffb5177f4b507647202f9d88d19c347adcc9b1)
